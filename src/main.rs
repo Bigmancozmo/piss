@@ -68,6 +68,7 @@ fn main() {
     ];
 
     println!("Plasmixiryum Integrated Shell System 4: Pirate token pirate token");
+    println!("Type 'help' for guidance from the all-new Plasma AI Assistant!");
     loop {
         print!("> ");
 
