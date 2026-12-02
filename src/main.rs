@@ -67,7 +67,7 @@ fn main() {
         "avara",
     ];
 
-    println!("Plasmixiryum Integrated Shell System 4: Pirate token pirate token");
+    println!("Plasmixiryum Integrated Shell System 4.1: Ambush x Miku");
     println!("Type 'help' for guidance from the all-new Plasma AI Assistant!");
     loop {
         print!("> ");
