@@ -10,10 +10,21 @@ fn is_number(s: &str) -> bool {
 
 fn yams(flags: Vec<String>) {
     let pink = flags.iter().any(|f| f == "--pink") || flags.iter().any(|f| f == "-p");
-    let used_both_pink_flags = flags.iter().any(|f| f == "--pink") && flags.iter().any(|f| f == "-p");
+    let used_both_pink_flags =
+        flags.iter().any(|f| f == "--pink") && flags.iter().any(|f| f == "-p");
 
-    if pink { println!("{} pink yams requested! goons may be immaculate", "warning:".yellow().bold()); }
-    if used_both_pink_flags { println!("{} -p and --pink are aliases; using both is unnecessary", "warning:".yellow().bold()); }
+    if pink {
+        println!(
+            "{} pink yams requested! goons may be immaculate",
+            "warning:".yellow().bold()
+        );
+    }
+    if used_both_pink_flags {
+        println!(
+            "{} -p and --pink are aliases; using both is unnecessary",
+            "warning:".yellow().bold()
+        );
+    }
 
     println!("{} how many? ", "?".yellow().bold());
 
@@ -37,7 +48,9 @@ fn yams(flags: Vec<String>) {
             } else if pink {
                 println!(
                     "{}",
-                    format!("ORDERED {} PINK YAMS. CONSUME IN MODERATION!!1", num).white().on_truecolor(255, 0, 255)
+                    format!("ORDERED {} PINK YAMS. CONSUME IN MODERATION!!1", num)
+                        .white()
+                        .on_truecolor(255, 0, 255)
                 );
             } else {
                 println!(
@@ -80,7 +93,7 @@ fn main() {
             break; // EOF (Ctrl+D)
         }
 
-        if input.starts_with("cargo ") { 
+        if input.starts_with("cargo ") {
             println!("dumbass");
             continue;
         }
@@ -92,7 +105,7 @@ fn main() {
         let flags: Vec<String> = parts.map(String::from).collect();
 
         let line_no_whitespace = line.replace(' ', "");
-        if line_no_whitespace == "fem|yams"{
+        if line_no_whitespace == "fem|yams" {
             let pick = fems.choose(&mut rand::rng()).unwrap();
             println!("attempting to acquire yams from {}...", pick.bold());
         } else {
@@ -102,7 +115,7 @@ fn main() {
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
                     println!("{}", pick);
-                },
+                }
                 "help" | "?" => println!(
                     "{}
 
