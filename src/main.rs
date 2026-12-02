@@ -79,6 +79,11 @@ fn main() {
             break; // EOF (Ctrl+D)
         }
 
+        if input.starts_with("cargo ") { 
+            println!("dumbass");
+            continue;
+        }
+
         // First word is the command, the rest are flags (e.g. "yams --pink")
         let line = input.trim().to_lowercase();
         let mut parts = line.split_whitespace();
@@ -92,7 +97,6 @@ fn main() {
                 let pick = fems.choose(&mut rand::rng()).unwrap();
                 println!("{}", pick);
             },
-            "cargo run" => println!("dumbass"),
             "fem | yams" | "fem |yams" | "fem| yams" => {
                 let pick = fems.choose(&mut rand::rng()).unwrap();
                 println!("attempting to acquire yams from {}...", pick.bold());
