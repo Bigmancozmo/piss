@@ -92,6 +92,7 @@ fn main() {
                 let pick = fems.choose(&mut rand::rng()).unwrap();
                 println!("{}", pick);
             },
+            "cargo run" => println!("dumbass"),
             "fem | yams" | "fem |yams" | "fem| yams" => {
                 let pick = fems.choose(&mut rand::rng()).unwrap();
                 println!("attempting to acquire yams from {}...", pick.bold());
@@ -100,12 +101,18 @@ fn main() {
                 "{}
 
 - {} order yams online
+    {}
+    -p, --pink           Orders pink yams
+
+    - {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
 - {} kill everyone
 - {} generate a random fem
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
                 "commands".underline().bold(),
                 "yams:".bold(),
+                "options".bold(),
+                "tip:".italic(),
                 "killeveryone:".bold(),
                 "fem:".bold(),
                 "help:".bold(),
