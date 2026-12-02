@@ -36,11 +36,21 @@ fn main() {
                 if io::stdin().read_line(&mut input).unwrap() == 0 {
                     break; // EOF (Ctrl+D)
                 }
+                let input = input.trim();
                 thread::sleep(Duration::from_millis(500));
                 if !is_number(&input) {
                     println!("{} that's not a number", "error:".red().bold())
                 } else {
-                    println!("{} {} poor like kenny", "error:".red().bold(), "insufficient account balance:".bold());
+                    if input.contains('.') {
+                        println!("{} bro u cant HaV HaF a yam.", "error:".red().bold())
+                    } else {
+                        let num: i32 = input.parse().unwrap();
+                        if num < 1 {
+                            println!("{} bad kitten", "error:".red().bold())
+                        } else {
+                            println!("{} {} poor like kenny", "error:".red().bold(), "insufficient account balance:".bold());
+                        }
+                    }
                 }
             },
             "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
