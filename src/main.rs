@@ -151,11 +151,11 @@ fn main() {
     {}
     -p, --pink           Orders pink yams
 
-    - {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
+    {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
 - {} kill everyone
 - {} generate a random fem
 - {} view a photo of an innocent little boy
-    - {} you might want to enlarge your terminal for this one
+    {} you might want to enlarge your terminal for this one
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
                     "commands".underline().bold(),
