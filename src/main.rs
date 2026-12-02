@@ -91,7 +91,11 @@ fn main() {
             "fem" => {
                 let pick = fems.choose(&mut rand::rng()).unwrap();
                 println!("{}", pick);
-            }
+            },
+            "fem | yams" | "fem |yams" | "fem| yams" => {
+                let pick = fems.choose(&mut rand::rng()).unwrap();
+                println!("attempting to acquire yams from {}...", pick.bold());
+            },
             "help" | "?" => println!(
                 "{}
 
