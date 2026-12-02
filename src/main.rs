@@ -14,7 +14,7 @@ fn main() {
     // all gc members btw :joy:
     let fems = ["keylen", "bmc", "lilac", "foks", "i_haf", "joe", "laziestdonut", "plasma airjet", "val", "avara"];
 
-    println!("Plasmixiryum Integrated Shell System 3: Oblivion in Romania");
+    println!("Plasmixiryum Integrated Shell System 3.1: Oh my god, they killed I_HaF! You bastards!");
     loop {
         print!("> ");
 
