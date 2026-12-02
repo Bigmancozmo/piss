@@ -91,19 +91,20 @@ fn main() {
         let cmd = parts.next().unwrap_or("");
         let flags: Vec<String> = parts.map(String::from).collect();
 
-        match cmd {
-            "yams" => yams(flags),
-            "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
-            "fem" => {
-                let pick = fems.choose(&mut rand::rng()).unwrap();
-                println!("{}", pick);
-            },
-            "fem | yams" | "fem |yams" | "fem| yams" => {
-                let pick = fems.choose(&mut rand::rng()).unwrap();
-                println!("attempting to acquire yams from {}...", pick.bold());
-            },
-            "help" | "?" => println!(
-                "{}
+        let line_no_whitespace = line.replace(' ', "");
+        if line_no_whitespace == "fem|yams"{
+            let pick = fems.choose(&mut rand::rng()).unwrap();
+            println!("attempting to acquire yams from {}...", pick.bold());
+        } else {
+            match cmd {
+                "yams" => yams(flags),
+                "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
+                "fem" => {
+                    let pick = fems.choose(&mut rand::rng()).unwrap();
+                    println!("{}", pick);
+                },
+                "help" | "?" => println!(
+                    "{}
 
 - {} order yams online
     {}
@@ -114,21 +115,22 @@ fn main() {
 - {} generate a random fem
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
-                "commands".underline().bold(),
-                "yams:".bold(),
-                "options".bold(),
-                "tip:".italic(),
-                "killeveryone:".bold(),
-                "fem:".bold(),
-                "help:".bold(),
-                "exit:".bold()
-            ),
-            "quit" | "exit" | "q" => {
-                println!("exited session");
-                break;
+                    "commands".underline().bold(),
+                    "yams:".bold(),
+                    "options".bold(),
+                    "tip:".italic(),
+                    "killeveryone:".bold(),
+                    "fem:".bold(),
+                    "help:".bold(),
+                    "exit:".bold()
+                ),
+                "quit" | "exit" | "q" => {
+                    println!("exited session");
+                    break;
+                }
+                "" => println!("{} please enter a command", "error:".red().bold()),
+                _ => println!("{} invalid command", "error:".red().bold()),
             }
-            "" => println!("{} please enter a command", "error:".red().bold()),
-            _ => println!("{} invalid command", "error:".red().bold()),
         }
     }
 }
