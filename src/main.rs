@@ -67,7 +67,7 @@ fn main() {
         "avara",
     ];
 
-    println!("Plasmixiryum Integrated Shell System 3.1: Oh my god, they killed I_HaF! You bastards!");
+    println!("Plasmixiryum Integrated Shell System 4: Pirate token pirate token");
     loop {
         print!("> ");
 
