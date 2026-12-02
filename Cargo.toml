@@ -1,0 +1,8 @@
+[package]
+name = "piss"
+version = "0.3.0"
+edition = "2024"
+
+[dependencies]
+colored = "2"
+rand = "0.9"
