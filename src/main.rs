@@ -10,10 +10,10 @@ fn is_number(s: &str) -> bool {
 
 fn yams(flags: Vec<String>) {
     let pink = flags.iter().any(|f| f == "--pink") || flags.iter().any(|f| f == "-p");
-    let usedBothPinkFlags = flags.iter().any(|f| f == "--pink") && flags.iter().any(|f| f == "-p");
+    let used_both_pink_flags = flags.iter().any(|f| f == "--pink") && flags.iter().any(|f| f == "-p");
 
     if pink { println!("{} pink yams requested! goons may be immaculate", "warning:".yellow().bold()); }
-    if usedBothPinkFlags { println!("{} -p and --pink are aliases; using both is unnecessary", "warning:".yellow().bold()); }
+    if used_both_pink_flags { println!("{} -p and --pink are aliases; using both is unnecessary", "warning:".yellow().bold()); }
 
     println!("{} how many? ", "?".yellow().bold());
 
