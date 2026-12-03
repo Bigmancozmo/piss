@@ -105,6 +105,7 @@ fn main() {
         "plasma airjet",
         "val",
         "avara",
+        "washy",
     ];
 
     println!("Plasmixiryum Integrated Shell System 4.1: Ambush x Miku");
