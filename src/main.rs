@@ -144,6 +144,10 @@ fn main() {
                     println!("{}", pick);
                 },
                 "andy" => println!("{}", ANDY_ASCII),
+                "fortune" => {
+                    let harm_in_days = rand::random_range(4..=122);
+                    println!("Harm in {} days\nDeath in {} days", harm_in_days, harm_in_days + rand::random_range(1..=3));
+                },
                 "help" | "?" => println!(
                     "{}
 
@@ -156,6 +160,7 @@ fn main() {
 - {} generate a random fem
 - {} view a photo of an innocent little boy
     {} you might want to enlarge your terminal for this one
+- {} tell your fortune
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
                     "commands".underline().bold(),
@@ -166,6 +171,7 @@ fn main() {
                     "fem:".bold(),
                     "andy:".bold(),
                     "tip:".italic(),
+                    "fortune:".bold(),
                     "help:".bold(),
                     "exit:".bold()
                 ),
