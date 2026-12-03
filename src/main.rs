@@ -158,7 +158,7 @@ fn main() {
     {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
 - {} kill everyone
 - {} generate a random fem
-- {} view a photo of an innocent little boy
+- {} view a photo of an evil boy with a brittle, black heart.
     {} you might want to enlarge your terminal for this one
 - {} tell your fortune
 - {} view this menu (alias: ?)
