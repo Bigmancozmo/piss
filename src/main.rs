@@ -2,7 +2,10 @@ use colored::Colorize;
 use rand::seq::IndexedRandom;
 use std::io::{self, Write};
 use std::thread;
+use std::sync::Mutex;
 use std::time::Duration;
+use reqwest::Client;
+use serde_json::json;
 
 const ANDY_ASCII: &str = "==========*********#####################%##%#
 ===--===+******++++++****###################%
@@ -30,6 +33,37 @@ const ANDY_ASCII: &str = "==========*********#####################%##%#
 @%+++++-=---=-======+++++********************
 *+++++---===---========+*********************
 ::::=================+***********************";
+
+static GOOGLE_API_KEY: Mutex<String> = Mutex::new(String::new());
+
+fn set_api_key(new_key: &str) {
+    let mut key = GOOGLE_API_KEY.lock().unwrap();
+    *key = new_key.to_string();
+}
+
+fn get_api_key() -> String {
+    GOOGLE_API_KEY.lock().unwrap().clone()
+}
+
+async fn generate_content(prompt: &str) -> Result<String, Box<dyn std::error::Error>> {
+    let client = Client::new();
+
+    let response = client
+        .post("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
+        .header("X-goog-api-key", get_api_key())
+        .json(&json!({
+            "contents": [{
+                "parts": [{
+                    "text": prompt
+                }]
+            }]
+        }))
+        .send()
+        .await?
+        .error_for_status()?;
+
+    Ok(response.text().await?)
+}
 
 fn is_number(s: &str) -> bool {
     s.trim().parse::<f64>().is_ok()
@@ -90,7 +124,53 @@ fn yams(flags: Vec<String>) {
     }
 }
 
-fn main() {
+async fn verity() {
+    io::stdout().flush().unwrap();
+
+    if get_api_key().is_empty() {
+        thread::sleep(Duration::from_millis(1500));
+        println!("{} {}", "Verity:".black().on_yellow().bold(), "Boi I need Keys Keys Keys!".yellow().bold());
+        thread::sleep(Duration::from_millis(1200));
+        println!("{} {}", "Verity:".black().on_yellow().bold(), "Go to https://aistudio.google.com/api-keys. Then Create one!".yellow().bold());
+        thread::sleep(Duration::from_millis(1200));
+        println!("{} {}", "Verity:".black().on_yellow().bold(), "Then just give me ✨ Le Key ✨. I Promise I won't hack it!".yellow().bold());
+        let mut input = String::new();
+        if io::stdin().read_line(&mut input).unwrap() == 0 {
+            return;
+        }
+        let input = input.trim();
+        set_api_key(input);
+        println!("{} {}", "Verity:".black().on_yellow().bold(), "Thank u for the key my o algo. Run Verity again!".yellow().bold());
+    } else {
+        println!("{} Hello, I'm Verity, your personal helper friend! Ask me anything! I know everything.", "?".yellow().bold());
+        let mut input = String::new();
+        if io::stdin().read_line(&mut input).unwrap() == 0 {
+            return; // EOF (Ctrl+D)
+        }
+        let input = input.trim();
+
+        println!("{}", "Processing...".yellow());
+
+        match generate_content(&format!("(Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4) {}", input.trim())).await {
+            Ok(body) => {
+                let json: serde_json::Value = serde_json::from_str(&body).unwrap();
+
+                let text = &json["candidates"][0]["content"]["parts"][0]["text"];
+
+                println!("{} {}", "Verity:".black().on_yellow().bold(), text.as_str().unwrap_or("No response"));
+            }
+            Err(e) => {
+                println!("{} {}", "Verity:".black().on_yellow().bold(), "Sorry i cannot fulfill this request".yellow().bold());
+                println!("{} {}", "Verity:".black().on_yellow().bold(), e);
+            }
+        }
+    }
+
+    //println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
+}
+
+#[tokio::main]
+async fn main() {
     //const VERSION: &str = env!("CARGO_PKG_VERSION");
     let mut gassiness = 0;
 
@@ -143,23 +223,7 @@ fn main() {
         } else {
             match cmd {
                 "yams" => yams(flags),
-                "verity" => {
-                    println!("{} Hello, I'm Verity, your personal helper friend! Ask me anything! I know everything.", "?".yellow().bold());
-
-                    io::stdout().flush().unwrap();
-
-                    let mut input = String::new();
-                    if io::stdin().read_line(&mut input).unwrap() == 0 {
-                        return; // EOF (Ctrl+D)
-                    }
-                    // let input = input.trim();
-
-                    println!("{}", "Processing...".yellow());
-                    
-                    thread::sleep(Duration::from_millis(500));
-
-                    println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
-                },
+                "verity" => verity().await,
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
