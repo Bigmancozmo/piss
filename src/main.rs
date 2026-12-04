@@ -92,6 +92,7 @@ fn yams(flags: Vec<String>) {
 
 fn main() {
     //const VERSION: &str = env!("CARGO_PKG_VERSION");
+    let mut gassiness = 0;
 
     // all gc members btw :joy:
     let fems = [
@@ -149,6 +150,18 @@ fn main() {
                     let harm_in_days = rand::random_range(4..=122);
                     println!("Harm in {} days\nDeath in {} days", harm_in_days, harm_in_days + rand::random_range(1..=3));
                 },
+                "getgassier" => {
+                    gassiness+=10;
+                    println!("{} you are now at {}% gassiness.", "gassy:".green().bold(), gassiness)
+                },
+                "fart" => {
+                    if gassiness < 1 {
+                        println!("{} you need to be holding gas in before opening yo bootyhole.", "OOPSIE POOPSIE!".red().bold());
+                    } else {
+                        println!("{} you just farted {}% atmosphere's worth of gas!", "BRAAAAP!".bold().green(), gassiness);
+                        gassiness = 0;
+                    }
+                }
                 "help" | "?" => println!(
                     "{}
 
@@ -162,6 +175,8 @@ fn main() {
 - {} view a photo of an evil boy with a brittle, black heart.
     {} you might want to enlarge your terminal for this one
 - {} tell your fortune
+- {} become incredibly gassy
+- {} let all ur stinky gas out. u must have ran getgassier at least once before T.S.
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
                     "commands".underline().bold(),
@@ -173,6 +188,8 @@ fn main() {
                     "andy:".bold(),
                     "tip:".italic(),
                     "fortune:".bold(),
+                    "getgassier:".bold(),
+                    "fart:".bold(),
                     "help:".bold(),
                     "exit:".bold()
                 ),
