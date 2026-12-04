@@ -109,7 +109,7 @@ fn main() {
         "washy",
     ];
 
-    println!("Plasmixiryum Integrated Shell System 5: My name is avara and i'm transgender. Nyah!");
+    println!("Plasmixiryum Integrated Shell System 6: My name is avara and i'm rlly into farts. *BRAAAAAAP*");
     println!("Type 'help' for guidance from the all-new Plasma AI Assistant!");
     loop {
         print!("> ");
