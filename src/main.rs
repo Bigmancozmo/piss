@@ -140,6 +140,23 @@ fn main() {
         } else {
             match cmd {
                 "yams" => yams(flags),
+                "verity" => {
+                    println!("{} Hello, I'm Verity, your personal helper friend! Ask me anything! I know everything.", "?".yellow().bold());
+
+                    io::stdout().flush().unwrap();
+
+                    let mut input = String::new();
+                    if io::stdin().read_line(&mut input).unwrap() == 0 {
+                        return; // EOF (Ctrl+D)
+                    }
+                    // let input = input.trim();
+
+                    println!("{}", "Processing...".yellow());
+                    
+                    thread::sleep(Duration::from_millis(500));
+
+                    println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
+                },
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
