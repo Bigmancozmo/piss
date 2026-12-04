@@ -103,7 +103,7 @@ fn yams(flags: Vec<String>) {
         if input.contains('.') {
             println!("{} bro u cant HaV HaF a yam.", "error:".red().bold())
         } else {
-            let num: i32 = input.parse().unwrap();
+            let num: i64 = input.parse().unwrap();
             if num < 1 {
                 println!("{} bad kitten", "error:".red().bold())
             } else if pink {
@@ -187,6 +187,9 @@ async fn main() {
         "val",
         "avara",
         "washy",
+        "shade",
+        "coolguy",
+        "ambush",
     ];
 
     println!("Plasmixiryum Integrated Shell System 6: My name is avara and i'm rlly into farts. *BRAAAAAAP*");
@@ -245,6 +248,7 @@ async fn main() {
                 }
                 "help" | "?" => println!(
                     "{}
+{}
 
 - {} order yams online
     {}
@@ -261,6 +265,7 @@ async fn main() {
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
                     "commands".underline().bold(),
+                    "THIS IS NOT A FETISH APP EVERYTHING HERE IS A JOKE".bold().black().on_white(),
                     "yams:".bold(),
                     "options".bold(),
                     "tip:".italic(),
