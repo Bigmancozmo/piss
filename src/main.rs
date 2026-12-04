@@ -69,7 +69,7 @@ fn yams(flags: Vec<String>) {
         if input.contains('.') {
             println!("{} bro u cant HaV HaF a yam.", "error:".red().bold())
         } else {
-            let num: i32 = input.parse().unwrap();
+            let num: i64 = input.parse().unwrap();
             if num < 1 {
                 println!("{} bad kitten", "error:".red().bold())
             } else if pink {
