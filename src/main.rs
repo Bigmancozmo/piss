@@ -124,7 +124,8 @@ fn yams(flags: Vec<String>) {
     }
 }
 
-async fn verity() {
+async fn verity(flags: Vec<String>) {
+    let tsundere = flags.iter().any(|f| f == "--tsundere");
     io::stdout().flush().unwrap();
 
     if get_api_key().is_empty() {
@@ -151,7 +152,12 @@ async fn verity() {
 
         println!("{}", "Processing...".yellow());
 
-        match generate_content(&format!("(Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4) {}", input.trim())).await {
+        let mut system_prompt = "(Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4)";
+        if tsundere {
+            system_prompt = "(Keep the response short, 1-3 sentences max. Talk like Verity from the viral Minecraft web series of the same name. Do not talk like a narrator please and thank you. Also act like a tsundere. If a question can be answered in 1 word like 'what is 2+2?' then just do one word, so in that case you'd just say 4)";
+        }
+
+        match generate_content(&format!("System Prompt: {}\nUser Prompt: {}", system_prompt, input.trim())).await {
             Ok(body) => {
                 let json: serde_json::Value = serde_json::from_str(&body).unwrap();
 
@@ -223,7 +229,7 @@ async fn main() {
         } else {
             match cmd {
                 "yams" => yams(flags),
-                "verity" => verity().await,
+                "verity" => verity(flags).await,
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
