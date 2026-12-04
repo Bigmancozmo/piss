@@ -184,6 +184,7 @@ fn main() {
                 }
                 "help" | "?" => println!(
                     "{}
+{}
 
 - {} order yams online
     {}
@@ -200,6 +201,7 @@ fn main() {
 - {} view this menu (alias: ?)
 - {} quit the terminal session (aliases: quit, q)",
                     "commands".underline().bold(),
+                    "THIS IS NOT A FETISH APP EVERYTHING HERE IS A JOKE".bold().black().on_white(),
                     "yams:".bold(),
                     "options".bold(),
                     "tip:".italic(),
