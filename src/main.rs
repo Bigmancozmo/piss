@@ -107,6 +107,9 @@ fn main() {
         "val",
         "avara",
         "washy",
+        "shade",
+        "coolguy",
+        "ambush",
     ];
 
     println!("Plasmixiryum Integrated Shell System 6: My name is avara and i'm rlly into farts. *BRAAAAAAP*");
