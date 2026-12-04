@@ -192,7 +192,7 @@ async fn main() {
         "ambush",
     ];
 
-    println!("Plasmixiryum Integrated Shell System 6: My name is avara and i'm rlly into farts. *BRAAAAAAP*");
+    println!("Plasmixiryum Integrated Shell System 7: Hey, it's me, it's AvarHafPlasmixFicksity!");
     println!("Type 'help' for guidance from the all-new Plasma AI Assistant!");
     loop {
         print!("> ");
