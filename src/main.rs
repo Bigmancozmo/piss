@@ -227,7 +227,7 @@ fn main() {
         } else {
             match cmd {
                 "yams" => yams(flags),
-                "verity" => verity(flags).await,
+                "verity" => verity(flags),
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
