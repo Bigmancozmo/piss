@@ -171,8 +171,11 @@ fn verity(flags: Vec<String>) {
     //println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
 }
 
-fn main() {
-    //const VERSION: &str = env!("CARGO_PKG_VERSION");
+async fn main() {
+    const VERSION: &str = env!("CARGO_PKG_VERSION");
+    const GIT_HASH: &str = env!("GIT_HASH");
+    const BUILD_TIME: &str = env!("BUILD_TIME");
+
     let mut gassiness = 0;
 
     // all gc members btw :joy:
@@ -193,7 +196,7 @@ fn main() {
         "ambush",
     ];
 
-    println!("Plasmixiryum Integrated Shell System 7: Hey, it's me, it's AvarHafPlasmixFicksity!");
+    println!("Plasmixiryum Integrated Shell System 7.1: Hey, it's me, it's AvarHafPlasmixFicksity!");
     println!("Type 'help' for guidance from the all-new Plasma AI Assistant!");
     loop {
         print!("> ");
@@ -224,7 +227,7 @@ fn main() {
         } else {
             match cmd {
                 "yams" => yams(flags),
-                "verity" => verity(flags),
+                "verity" => verity(flags).await,
                 "killeveryone" => println!("fuckkkk everyone is dead fuckkk its so over"),
                 "fem" => {
                     let pick = fems.choose(&mut rand::rng()).unwrap();
@@ -246,7 +249,36 @@ fn main() {
                         println!("{} you just farted {}% atmosphere's worth of gas!", "BRAAAAP!".bold().green(), gassiness);
                         gassiness = 0;
                     }
-                }
+                },
+                "about" => println!(
+                    "{}
+- {}: developer, maintainer
+- {}: developer
+- {}: eponym
+
+{}
+- {}
+fuck you
+- {}
+feminine
+- {}
+yes!
+
+{}
+commit: {} | version: v{} | built: {}",
+                    "credits".bold().underline(),
+                    "keylen".bold(),
+                    "Bigmancozmo".bold(),
+                    "Plasma AirJet".bold(),
+                    "faq".bold().underline(),
+                    "why is the app called PISS?".bold(),
+                    "why did you name it after plasma airjet?".bold(),
+                    "Does this have codes??".bold(),
+                    "build info".bold().underline(),
+                    GIT_HASH,
+                    VERSION,
+                    BUILD_TIME,
+                ),
                 "help" | "?" => println!(
                     "{}
 {}
@@ -256,6 +288,7 @@ fn main() {
     -p, --pink           Orders pink yams
 
     {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
+- {} ask verity something
 - {} kill everyone
 - {} generate a random fem
 - {} view a photo of an evil boy with a brittle, black heart.
@@ -264,12 +297,15 @@ fn main() {
 - {} become incredibly gassy
 - {} let all ur stinky gas out. u must have ran getgassier at least once before T.S.
 - {} view this menu (alias: ?)
-- {} quit the terminal session (aliases: quit, q)",
+- {} quit the terminal session (aliases: quit, q)
+
+for more information about piss, use the {} command",
                     "commands".underline().bold(),
                     "THIS IS NOT A FETISH APP EVERYTHING HERE IS A JOKE".bold().black().on_white(),
                     "yams:".bold(),
                     "options".bold(),
                     "tip:".italic(),
+                    "verity:".bold(),
                     "killeveryone:".bold(),
                     "fem:".bold(),
                     "andy:".bold(),
@@ -278,7 +314,8 @@ fn main() {
                     "getgassier:".bold(),
                     "fart:".bold(),
                     "help:".bold(),
-                    "exit:".bold()
+                    "exit:".bold(),
+                    "about".bold().underline(),
                 ),
                 "quit" | "exit" | "q" => {
                     println!("exited session");
