@@ -171,7 +171,7 @@ fn verity(flags: Vec<String>) {
     //println!("{}", "That question fucking sucked. *turns evil* *kills*".black().on_red().bold());
 }
 
-async fn main() {
+fn main() {
     const VERSION: &str = env!("CARGO_PKG_VERSION");
     const GIT_HASH: &str = env!("GIT_HASH");
     const BUILD_TIME: &str = env!("BUILD_TIME");
