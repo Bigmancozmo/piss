@@ -255,6 +255,7 @@ async fn main() {
     -p, --pink           Orders pink yams
 
     {} pipe fem into yams with 'fem | yams' to get the yams of a random fem
+- {} ask verity something
 - {} kill everyone
 - {} generate a random fem
 - {} view a photo of an evil boy with a brittle, black heart.
@@ -269,6 +270,7 @@ async fn main() {
                     "yams:".bold(),
                     "options".bold(),
                     "tip:".italic(),
+                    "verity:".bold(),
                     "killeveryone:".bold(),
                     "fem:".bold(),
                     "andy:".bold(),
